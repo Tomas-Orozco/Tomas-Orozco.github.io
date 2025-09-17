@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tomas Orozco - Professional Roadmap</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .roadmap-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin: 40px 0;
+            padding-left: 100px;
+            opacity: 0;
+            transform: translateX(-50px);
+            animation: slideInRight 0.8s ease-out forwards;
+        }
+
+        .timeline-item:nth-child(even) {
+            animation-delay: 0.2s;
+        }
+
+        .timeline-item:nth-child(odd) {
+            animation-delay: 0.4s;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: 35px;
+            top: 20px;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 2;
+        }
+
+        .timeline-content {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-left: 4px solid #667eea;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .timeline-content h3 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .timeline-content .period {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .timeline-content p {
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .skill-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .skill-item i {
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #333;
+            margin: 40px 0 30px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 50px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 25px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-link:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-3px);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .timeline::before {
+                left: 25px;
+            }
+            
+            .timeline-item {
+                padding-left: 70px;
+            }
+            
+            .timeline-marker {
+                left: 10px;
+                width: 25px;
+                height: 25px;
+            }
+            
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Tomas Humberto Orozco Villalobos</h1>
+            <p>Computer Science Student | QA Engineer | Full-Stack Developer</p>
+        </header>
+
+        <div class="roadmap-container">
+            <div class="timeline">
+                <!-- Education -->
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Education</h3>
+                        <div class="period">Aug 2021 - Jun 2025</div>
+                        <p><strong>Bachelor's in Computer Science</strong></p>
+                        <p>Tecnológico de Monterrey - Chihuahua, México</p>
+                        <p>GPA: 3.84/4.0</p>
+                    </div>
+                </div>
+
+                <!-- Work Experience -->
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Full Stack Engineer Intern</h3>
+                        <div class="period">Jan 2025 - Presente</div>
+                        <p><strong>Investment in Motion</strong></p>
+                        <p>• Developing full-stack applications for company clients using Next.js, Tailwind CSS, and Java backend</p>
+                        <p>• Building responsive and modern web interfaces with focus on user experience and performance</p>
+                        <p>• Implementing robust backend solutions using Java for enterprise-level applications</p>
+                        <p>• Collaborating with cross-functional teams to deliver high-quality software solutions</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>QA Engineer Intern</h3>
+                        <div class="period">Apr 2024 - Dec 2024</div>
+                        <p><strong>AutoZone BTSSC</strong> - Chihuahua, México</p>
+                        <p>• Conducted black box testing on active projects, logging 10 defects weekly, enabling developers to promptly address bugs</p>
+                        <p>• Executed automated test scripts across 15+ software modules using Selenium and JUnit, identifying 25 critical bugs in payment processing</p>
+                        <p>• Proposed improvements to bug triaging process, reducing resolution time by 30% and increasing prioritization accuracy in Jira</p>
+                        <p>• Led onboarding process for new QA interns, reducing ramp-up time by 40%</p>
+                    </div>
+                </div>
+
+                <!-- Featured Projects -->
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Featured Projects</h3>
+                        <div class="period">Feb 2023 - Jun 2024</div>
+                        <p><strong>AutoZone Release Dashboard</strong> (Feb-Jun 2024)</p>
+                        <p>• Next.js, SpringBoot, MySQL, Google Cloud - BTSSC AutoZone Mexico</p>
+                        <p>• Spearheaded web development initiative to monitor project software releases, saving DevOps teams 10+ hours weekly</p>
+                        <p>• Reduced time organizing information for DevOps meetings by 40%</p>
+                        <br>
+                        <p><strong>Mobile Inventory Manager</strong> (Aug-Oct 2023)</p>
+                        <p>• React Native, Node.js, MySQL, Google Cloud Platform - CEDAIN</p>
+                        <p>• Full-stack mobile inventory management application, reducing inventory discrepancies by 15% across three warehouses</p>
+                        <br>
+                        <p><strong>Local Government Online Trial Platform</strong> (Feb-Jun 2023)</p>
+                        <p>• React, Node.js, MSSQL, Express - TEE</p>
+                        <p>• Full-stack platform automating electoral challenge process, resulting in 20% faster case turnaround</p>
+                        <br>
+                        <p><strong>BanBajio Money Tracking App</strong> (2023-2024)</p>
+                        <p>• React, Node.js, MySQL, Express - BanBajio</p>
+                        <p>• Developed a comprehensive money tracking application based on invoice verification to ensure credit funds are used for their intended purpose</p>
+                        <p>• Implemented real-time invoice validation and expense tracking system, improving credit compliance by 25%</p>
+                        <p>• Built secure document upload and processing features with automated verification workflows</p>
+                    </div>
+                </div>
+
+                <!-- Technical Skills -->
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Technical Skills</h3>
+                        <div class="period">2021 - 2024</div>
+                        <p><strong>Programming Languages:</strong> JavaScript, Java, Python, C++, SQL (MySQL, MSSQL), HTML/CSS, Matlab</p>
+                        <p><strong>Frameworks:</strong> Next.js, React, Node.js, Tailwind CSS, Flask, Material-UI, Spring Boot</p>
+                        <p><strong>Developer Tools:</strong> Git, Jira, Google Cloud Platform, VS Code, Visual Studio</p>
+                        <p><strong>Libraries:</strong> pandas, NumPy, Matplotlib, Jest, Axios, Express</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual Technical Skills -->
+            <div style="padding: 40px;">
+                <h2 class="section-title">Main Technologies</h2>
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <i class="fab fa-react"></i>
+                        <h4>Next.js</h4>
+                        <p>Full-Stack Framework</p>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fab fa-java"></i>
+                        <h4>Java</h4>
+                        <p>Backend Development</p>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fab fa-css3-alt"></i>
+                        <h4>Tailwind CSS</h4>
+                        <p>Styling Framework</p>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fab fa-node-js"></i>
+                        <h4>Node.js</h4>
+                        <p>Backend Development</p>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fab fa-python"></i>
+                        <h4>Python</h4>
+                        <p>Data Science & AI</p>
+                    </div>
+                    <div class="skill-item">
+                        <i class="fas fa-database"></i>
+                        <h4>SQL</h4>
+                        <p>Database Management</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Future Goals -->
+            <div style="padding: 40px; background: #f8f9fa;">
+                <h2 class="section-title">Future Goals</h2>
+                <div class="timeline">
+                    <div class="timeline-item" style="padding-left: 0; margin-left: 0;">
+                        <div class="timeline-content">
+                            <h3>2025 - Graduation and Full-Stack Developer</h3>
+                            <p>Complete my Bachelor's in Computer Science and obtain a position as a full-stack developer.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" style="padding-left: 0; margin-left: 0;">
+                        <div class="timeline-content">
+                            <h3>2026 - Data Engineer</h3>
+                            <p>Enter the world of data engineering, as data is the most important thing in today's world. Specialize in big data processing, storage, and analysis.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" style="padding-left: 0; margin-left: 0;">
+                        <div class="timeline-content">
+                            <h3>2027 - Continuous Growth</h3>
+                            <p>Continue growing and preparing myself by learning new technologies and gaining experience in the field of data engineering and development.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" style="padding-left: 0; margin-left: 0;">
+                        <div class="timeline-content">
+                            <h3>2028 - Tech Lead / Engineering Manager</h3>
+                            <p>Lead development teams and contribute to enterprise software architecture with a focus on data-driven solutions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="contact-section">
+            <h2>Let's Connect</h2>
+            <p>Interested in collaborating or learning more about my work?</p>
+            <div class="contact-links">
+                <a href="tel:+526142858517" class="contact-link">
+                    <i class="fas fa-phone"></i>
+                    <span>+52 614 285 8517</span>
+                </a>
+                <a href="mailto:tomyorozco2003@gmail.com" class="contact-link">
+                    <i class="fas fa-envelope"></i>
+                    <span>Email</span>
+                </a>
+                <a href="https://linkedin.com/in/tomas-orozco-9b5023224" class="contact-link">
+                    <i class="fab fa-linkedin"></i>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="https://github.com/Tomas-Orozco" class="contact-link">
+                    <i class="fab fa-github"></i>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Animaciones al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateX(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observar todos los elementos de timeline
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            observer.observe(item);
+        });
+
+        // Efecto de hover mejorado para las tarjetas de habilidades
+        document.querySelectorAll('.skill-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.background = 'linear-gradient(135deg, #667eea, #764ba2)';
+                this.style.color = 'white';
+                this.querySelector('i').style.color = 'white';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.background = 'white';
+                this.style.color = '#333';
+                this.querySelector('i').style.color = '#667eea';
+            });
+        });
+
+        // Smooth scrolling para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Efecto de parallax suave en el header
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const header = document.querySelector('.header');
+            header.style.transform = `translateY(${scrolled * 0.5}px)`;
+        });
+    </script>
+</body>
+</html>
